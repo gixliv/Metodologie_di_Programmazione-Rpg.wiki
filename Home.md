@@ -6,6 +6,8 @@ Nella progettazione, oltre allo sviluppo del gameplay, la priorità è stata dat
 
 ***
 
+
+
 # Meccaniche e Funzionalità Implementate:
 
 * Character usabili:
@@ -48,9 +50,30 @@ Nella progettazione, oltre allo sviluppo del gameplay, la priorità è stata dat
   HUD a schermo presenta barre di salute, mana, scudo e contatore monete. È presente un menù di pausa per sospendere il gioco, uscire completamente o
   tornare al menù principale con l'interazione del tasto ESC. Sono presenti banner di Level Up e schermata di Game Over con ripristino dell'ultimo
   salvataggio. L'avatar del player è interagibile è mostra una finestra con livello corrente e barra degli XP, permette di cambiare nickname e mostra i
-  progressi che vengono sbloccati nel livello successivo.
+  progressi che vengono sbloccati nel livello successivo. In seguito all'uccisione dei nemici che si trovano ai piedi del castello è possibile interagire
+  con il tasto azione E per far "concludere" la demo che in questo caso viene rappresentato il primo capitolo.
 
 ***
+
+
+
+### Tabella dei Comandi di Gioco
+
+| Comando / Tasto | Azione Eseguita | Dettagli |
+| :--- | :--- | :--- |
+| <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd> / o Frecce | **Movimento 4 Direzioni** | Spostamento continuo con orientamento dello sprite (`fronte`, `retro`, `sinistra`, `destra`) e calcolo collisioni con ostacoli e confini mappa. |
+| <kbd>SPAZIO</kbd> | **Attacco** | Spada ad arco attacco ravvicinato (Guerriero), freccia a traiettoria lineare (Elfo), sfera magica di ghiaccio con consumo Mana (Mago). |
+| <kbd>Q</kbd> | **Usa Consumabile** | Utilizzo istantaneo dell'oggetto equipaggiato nello slot consumabile (*Pozione HP*, *Pozione Mana*, *Cote*). |
+| <kbd>F</kbd> | **Abilità Speciale** | Attivazione dell'abilità secondaria (es. piazzamento *Trappola per Orsi* con stordimento o *Muro di Ghiaccio*). |
+| <kbd>E</kbd> | **Interazione** | Dialogo e Shpo con il Mercante Barnaby , riposo con cura e salvataggio al Falò, raccolta sacchi d'oro segreti. |
+| <kbd>TAB</kbd> | **Apertura/Chiusura Inventario** | Apertura dell'overlay con borsa e slot di equipaggiamento. |
+| <kbd>ESC</kbd> | **Menu di Pausa / Chiusura** | Sospensione del Game Loop e chiusura immediata delle finestre attive (Negozio / Inventario). |
+| <kbd>Click SX</kbd> | **Selezione & Acquisto** | Drag/click di oggetti tra gli slot, acquisto dal catalogo item del negozio e interazione con i pulsanti UI. |
+
+
+
+***
+
 
 # Architettura e linee guida di sviluppo
 Il progetto è organizzato secondo il pattern MVC arricchito da un Service Layer, rispettando rigorosamente il disaccoppiamento, ovvero il Model non conosce la grafica.
@@ -76,6 +99,8 @@ L'architettura si basa su principi di disaccoppiamento realizzati tramite design
 
 ***
 
+
+
 # Organizzazione e responsabilità dei package
 
 | Package | Scopo e Responsabilità |
@@ -89,6 +114,8 @@ L'architettura si basa su principi di disaccoppiamento realizzati tramite design
 | `view` | Si occupa unicamente del rendering grafico in JavaFX, quindi il disegno delle matrici di tile, l'animazioni degli sprite, HUD di gioco, finestre di dialogo e risoluzione delle immagini (`ItemImageResolver`). |
 
 ***
+
+
 
 # Gestione dei Dati e Persistenza
 
@@ -106,6 +133,9 @@ I punti chiave sono:
 
 ***
 
+
+
+
 # Future Estensioni
 L'architettura è stata sviluppata per permettere l'ampliamento delle funzionalità, rispettando il principrio Open/Closed.
 
@@ -122,6 +152,7 @@ Se si volesssero aggiungere nuovi scenari e Mappe di Gioco, poiché la classe Ma
 Se si volesse sostituire l'attuale metodo di Persistenza dei dati, per esempio se si volesse usare un database o un formato XML, basterebbe implementare l'interfaccia SaveLoadService in una nuova classe apposita, senza alterare i controller o il model.
 
 Per la modifica dell'Interfaccia Grafica, invece, l'indipendenza del modello da JavaFX permette la totale sostituzione, sviluppando un nuovo layer View e i relativi controller necessari, conservando l'intera logica di gioco.
+
 
 
 ***
@@ -148,6 +179,8 @@ La differenza tra gli stili di gioco delle tre classi di personaggi offrono elem
 -I checkpoint, ovvero i falò permettono il salvataggio, di azzerare i danni subiti, di recuperare il mana o la difesa dello scudo per poter pianificare le mosse successive ad esempio per una futura implementazione del boss.
 
 ***
+
+
 
 # Dichiarazione sull'uso di AI
 
